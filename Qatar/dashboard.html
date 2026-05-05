@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Qatar Foundation — Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f6fb;
+      min-height: 100vh;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 240px;
+      height: 100vh;
+      background: linear-gradient(180deg, #6B2D8B 0%, #4A1A6B 100%);
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      z-index: 100;
+    }
+
+    .sidebar-logo {
+      padding: 28px 24px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .sidebar-logo h4 {
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .sidebar-logo p {
+      color: rgba(255,255,255,0.6);
+      font-size: 12px;
+      margin: 2px 0 0;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 16px 0;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px;
+      color: rgba(255,255,255,0.75);
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border-left-color: #fff;
+    }
+
+    .nav-item i { width: 18px; text-align: center; }
+
+    .sidebar-footer {
+      padding: 20px 24px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .admin-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .admin-avatar {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 14px;
+    }
+
+    .admin-info .admin-name {
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .admin-info .admin-role {
+      color: rgba(255,255,255,0.55);
+      font-size: 11px;
+    }
+
+    #logout {
+      width: 100%;
+      padding: 9px;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #logout:hover { background: rgba(255,255,255,0.22); }
+
+    /* ── Main Content ── */
+    .main {
+      margin-left: 240px;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: #fff;
+      padding: 18px 32px;
+      border-bottom: 1px solid #e8e8e8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar h5 { font-size: 18px; font-weight: 700; color: #2d2d2d; margin: 0; }
+    .topbar p  { font-size: 13px; color: #888; margin: 0; }
+
+    .content { padding: 32px; }
+
+    /* ── Stats ── */
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 32px; }
+
+    .stat-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .stat-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+
+    .stat-icon.purple { background: #f3e8ff; color: #6B2D8B; }
+    .stat-icon.blue   { background: #e8f0ff; color: #2563eb; }
+    .stat-icon.green  { background: #e8fdf0; color: #16a34a; }
+
+    .stat-info h3 { font-size: 26px; font-weight: 700; color: #2d2d2d; margin: 0; }
+    .stat-info p  { font-size: 13px; color: #888; margin: 0; }
+
+    /* ── Section Header ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .section-header h5 { font-size: 17px; font-weight: 700; color: #2d2d2d; margin: 0; }
+
+    .btn-add {
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #6B2D8B, #9B4DB8);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-add:hover { opacity: 0.9; }
+
+    /* ── Opportunity Cards ── */
+    #opportunities-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .opp-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .opp-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+
+    .opp-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #f3e8ff;
+      color: #6B2D8B;
+      width: fit-content;
+    }
+
+    .opp-title { font-size: 16px; font-weight: 700; color: #2d2d2d; }
+
+    .opp-meta {
+      font-size: 12px;
+      color: #888;
+      display: flex;
+      gap: 14px;
+    }
+
+    .opp-meta span { display: flex; align-items: center; gap: 5px; }
+
+    .opp-desc {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .opp-actions { display: flex; gap: 8px; margin-top: 4px; }
+
+    .btn-view-opp, .btn-edit-opp, .btn-del-opp {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-view-opp { background: #e8f0ff; color: #2563eb; }
+    .btn-edit-opp { background: #fff8e8; color: #d97706; }
+    .btn-del-opp  { background: #fdf0f0; color: #c0392b; }
+
+    .btn-view-opp:hover, .btn-edit-opp:hover, .btn-del-opp:hover { opacity: 0.8; }
+
+    /* ── Empty State ── */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: #aaa;
+    }
+
+    .empty-state i { font-size: 48px; margin-bottom: 16px; display: block; }
+    .empty-state h5 { font-size: 16px; color: #888; }
+    .empty-state p  { font-size: 13px; }
+
+    /* ── Modal Overlay ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 36px;
+      width: 90%;
+      max-width: 580px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+
+    .modal-box h4 { font-size: 20px; font-weight: 700; color: #2d2d2d; margin-bottom: 24px; }
+
+    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .full-col   { grid-column: 1 / -1; }
+
+    .modal-box label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #666;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .modal-box input,
+    .modal-box select,
+    .modal-box textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 9px;
+      font-size: 13px;
+      font-family: inherit;
+      transition: border-color 0.2s;
+      box-sizing: border-box;
+    }
+
+    .modal-box input:focus,
+    .modal-box select:focus,
+    .modal-box textarea:focus {
+      outline: none;
+      border-color: #6B2D8B;
+      box-shadow: 0 0 0 3px rgba(107,45,139,0.1);
+    }
+
+    .modal-box textarea { resize: vertical; min-height: 80px; }
+
+    .modal-error {
+      display: none;
+      background: #fdf0f0;
+      border: 1px solid #f5c6c6;
+      color: #c0392b;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .modal-actions { display: flex; gap: 12px; margin-top: 24px; }
+
+    .btn-save {
+      flex: 1;
+      padding: 12px;
+      background: linear-gradient(135deg, #6B2D8B, #9B4DB8);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-cancel {
+      padding: 12px 24px;
+      background: #f0f0f0;
+      color: #555;
+      border: none;
+      border-radius: 9px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* ── Detail Table ── */
+    .detail-table { width: 100%; border-collapse: collapse; }
+
+    .detail-table td {
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 14px;
+      vertical-align: top;
+    }
+
+    .detail-table td:first-child {
+      font-weight: 600;
+      color: #555;
+      width: 42%;
+      padding-right: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── SIDEBAR ── -->
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <h4><i class="fas fa-shield-alt me-2"></i>Qatar Foundation</h4>
+      <p>Admin Portal</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-item active" onclick="showSection('opportunities')">
+        <i class="fas fa-briefcase"></i> Opportunity Management
+      </div>
+      <div class="nav-item" onclick="showSection('dashboard')">
+        <i class="fas fa-chart-bar"></i> Dashboard
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="admin-info">
+        <div class="admin-avatar"><i class="fas fa-user"></i></div>
+        <div>
+          <div class="admin-name" id="admin-name">Admin</div>
+          <div class="admin-role">Administrator</div>
+        </div>
+      </div>
+      <button id="logout"><i class="fas fa-sign-out-alt me-2"></i>Logout</button>
+    </div>
+  </div>
+
+  <!-- ── MAIN ── -->
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <h5 id="section-title">Opportunity Management</h5>
+        <p id="section-sub">Manage all opportunities linked to your account</p>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- Stats -->
+      <div class="stats-row" id="stats-section" style="display:none;">
+        <div class="stat-card">
+          <div class="stat-icon purple"><i class="fas fa-briefcase"></i></div>
+          <div class="stat-info">
+            <h3 id="stat-total">0</h3>
+            <p>Total Opportunities</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fas fa-tags"></i></div>
+          <div class="stat-info">
+            <h3 id="stat-categories">0</h3>
+            <p>Categories</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fas fa-calendar-check"></i></div>
+          <div class="stat-info">
+            <h3 id="stat-recent">0</h3>
+            <p>Added This Month</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Opportunities Section -->
+      <div id="opp-section">
+        <div class="section-header">
+          <h5>All Opportunities</h5>
+          <button class="btn-add" id="add-opportunity">
+            <i class="fas fa-plus me-2"></i>Add New Opportunity
+          </button>
+        </div>
+        <div id="opportunities-container"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── FORM MODAL (Add / Edit) ── -->
+  <div class="modal-overlay" id="form-modal">
+    <div class="modal-box">
+      <h4 id="form-title">Add New Opportunity</h4>
+      <div class="modal-error" id="form-error"></div>
+      <div class="modal-grid">
+        <div>
+          <label>Opportunity Name *</label>
+          <input type="text" id="opp-name" placeholder="e.g. Web Developer Intern"/>
+        </div>
+        <div>
+          <label>Duration *</label>
+          <input type="text" id="opp-duration" placeholder="e.g. 3 Months"/>
+        </div>
+        <div>
+          <label>Start Date *</label>
+          <input type="date" id="opp-start-date"/>
+        </div>
+        <div>
+          <label>Category *</label>
+          <select id="opp-category">
+            <option value="">Select category</option>
+            <option>Technology</option>
+            <option>Business</option>
+            <option>Design</option>
+            <option>Marketing</option>
+            <option>Data Science</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="full-col">
+          <label>Skills to Gain * (comma-separated)</label>
+          <input type="text" id="opp-skills" placeholder="e.g. Python, SQL, Communication"/>
+        </div>
+        <div>
+          <label>Max Applicants (optional)</label>
+          <input type="number" id="opp-max" placeholder="e.g. 20" min="1"/>
+        </div>
+        <div class="full-col">
+          <label>Description *</label>
+          <textarea id="opp-description" placeholder="Describe the opportunity..."></textarea>
+        </div>
+        <div class="full-col">
+          <label>Future Opportunities *</label>
+          <textarea id="opp-future" placeholder="What future prospects does this offer?"></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-save" id="form-submit">Save Opportunity</button>
+        <button class="btn-cancel" id="form-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── DETAILS MODAL ── -->
+  <div class="modal-overlay" id="details-modal">
+    <div class="modal-box">
+      <h4 id="details-title">Opportunity Details</h4>
+      <table class="detail-table" id="details-table"></table>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="details-close" style="width:100%;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Section switcher
+    function showSection(name) {
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+
+      if (name === 'dashboard') {
+        document.getElementById('opp-section').style.display    = 'none';
+        document.getElementById('stats-section').style.display  = 'grid';
+        document.getElementById('section-title').textContent    = 'Dashboard';
+        document.getElementById('section-sub').textContent      = 'Overview of your activity';
+      } else {
+        document.getElementById('opp-section').style.display    = 'block';
+        document.getElementById('stats-section').style.display  = 'none';
+        document.getElementById('section-title').textContent    = 'Opportunity Management';
+        document.getElementById('section-sub').textContent      = 'Manage all opportunities linked to your account';
+      }
+    }
+
+    // Modal helpers
+    function openModal(id)  { document.getElementById(id).classList.add('show'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+    document.getElementById('form-cancel').addEventListener('click',   () => closeModal('form-modal'));
+    document.getElementById('details-close').addEventListener('click', () => closeModal('details-modal'));
+
+    // Close on backdrop click
+    document.getElementById('form-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal('form-modal');
+    });
+    document.getElementById('details-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal('details-modal');
+    });
+  </script>
+
+  <script src="backend.js"></script>
+</body>
+</html>

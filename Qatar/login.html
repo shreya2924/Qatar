@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Qatar Foundation — Admin Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #6B2D8B 0%, #9B4DB8 50%, #4A1A6B 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .login-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    }
+
+    .logo-area {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .logo-area .logo-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, #6B2D8B, #9B4DB8);
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .logo-area .logo-icon i {
+      color: #fff;
+      font-size: 28px;
+    }
+
+    .logo-area h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2d2d2d;
+    }
+
+    .logo-area p {
+      font-size: 14px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      border-radius: 10px;
+      border: 1.5px solid #e0e0e0;
+      padding: 11px 14px;
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: #6B2D8B;
+      box-shadow: 0 0 0 3px rgba(107,45,139,0.12);
+    }
+
+    .input-group .form-control {
+      border-right: none;
+      border-radius: 10px 0 0 10px;
+    }
+
+    .input-group .btn-toggle {
+      border: 1.5px solid #e0e0e0;
+      border-left: none;
+      border-radius: 0 10px 10px 0;
+      background: #fff;
+      color: #888;
+      padding: 0 14px;
+    }
+
+    .input-group .btn-toggle:hover { color: #6B2D8B; }
+
+    .btn-login {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #6B2D8B, #9B4DB8);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      margin-top: 8px;
+    }
+
+    .btn-login:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-login:active { transform: translateY(0); }
+
+    .error-msg {
+      display: none;
+      background: #fdf0f0;
+      border: 1px solid #f5c6c6;
+      color: #c0392b;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .forgot-link {
+      text-align: right;
+      margin-bottom: 4px;
+    }
+
+    .forgot-link a {
+      font-size: 13px;
+      color: #6B2D8B;
+      text-decoration: none;
+    }
+
+    .forgot-link a:hover { text-decoration: underline; }
+
+    .bottom-link {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .bottom-link a {
+      color: #6B2D8B;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .bottom-link a:hover { text-decoration: underline; }
+
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .remember-row input[type="checkbox"] { accent-color: #6B2D8B; width: 15px; height: 15px; }
+    .remember-row label { font-size: 13px; color: #555; margin: 0; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+
+    <div class="logo-area">
+      <div class="logo-icon"><i class="fas fa-shield-alt"></i></div>
+      <h2>Qatar Foundation</h2>
+      <p>Admin Portal — Sign In</p>
+    </div>
+
+    <div class="error-msg" id="error"></div>
+
+    <form id="login-form" novalidate>
+
+      <div class="mb-3">
+        <label class="form-label" for="email">Email Address</label>
+        <input
+          type="email"
+          class="form-control"
+          id="email"
+          name="email"
+          placeholder="admin@example.com"
+          required
+        />
+      </div>
+
+      <div class="mb-2">
+        <label class="form-label" for="password">Password</label>
+        <div class="input-group">
+          <input
+            type="password"
+            class="form-control"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+          />
+          <button type="button" class="btn-toggle" id="toggle-pass" tabindex="-1">
+            <i class="fas fa-eye" id="eye-icon"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="forgot-link">
+        <a href="/forgot-password">Forgot password?</a>
+      </div>
+
+      <div class="remember-row">
+        <input type="checkbox" id="remember" name="remember_me" />
+        <label for="remember">Remember me</label>
+      </div>
+
+      <button type="submit" class="btn-login">
+        <i class="fas fa-sign-in-alt me-2"></i>Sign In
+      </button>
+
+    </form>
+
+    <div class="bottom-link">
+      Don't have an account? <a href="/signup">Sign Up</a>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Toggle password visibility
+    document.getElementById('toggle-pass').addEventListener('click', function () {
+      const input = document.getElementById('password');
+      const icon  = document.getElementById('eye-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fas fa-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'fas fa-eye';
+      }
+    });
+  </script>
+
+  <script src="backend.js"></script>
+</body>
+</html>
